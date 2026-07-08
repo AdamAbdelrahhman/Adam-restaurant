@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -64,6 +65,76 @@
     margin: 0;
   }
 
+  /* ---------- TABLE NUMBER BOX ---------- */
+  .table-box {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    margin: -18px 20px 0;
+    padding: 16px 18px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .table-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .table-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .table-input {
+    flex: 1;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--ink);
+    min-width: 0;
+  }
+
+  .table-input:focus {
+    outline: none;
+    border-color: var(--flame);
+  }
+
+  .table-confirm-btn {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .table-confirm-btn:hover {
+    background: var(--flame);
+  }
+
+  .table-confirm-btn.confirmed {
+    background: #2e8b57;
+  }
+
+  .table-msg {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e8b57;
+    min-height: 16px;
+  }
+
   /* ---------- CATEGORY NAV ---------- */
   .cat-nav {
     display: flex;
@@ -115,12 +186,12 @@
     overflow: hidden;
   }
 
-  /* ---------- IMAGE PLACEHOLDER ----------
-     دي صورة توضيحية بإيموجي كبير على خلفية متدرجة.
-     لو عايز تضيف صورتك الحقيقية بعدين:
+  /* ---------- IMAGE ----------
+     كل صنف في المنيو معاه صورة حقيقية من Unsplash (مجانية وبدون حقوق نشر).
+     لو عايز تستخدم صورة من مطعمك بدل كده:
      1. ضيف الصورة في نفس فولدر الموقع (مثلاً: images/pizza1.jpg)
-     2. بدّل الـ <div class="menu-card-img">...</div>
-        بـ <img class="menu-card-img" src="images/pizza1.jpg" alt="اسم الأكلة">
+     2. بدّل الـ src بتاع الـ <img> بتاع الصنف من رابط Unsplash
+        لـ "images/pizza1.jpg" بدل الرابط
   ------------------------------------------ */
   .menu-card-img {
     width: 100%;
@@ -128,6 +199,12 @@
     display: block;
     object-fit: cover;
     background: var(--line);
+  }
+
+  .drink-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .menu-card-body {
@@ -159,6 +236,35 @@
     margin: 0 0 14px;
     line-height: 1.5;
     min-height: 38px;
+  }
+
+  .size-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .size-pill {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .size-pill:hover {
+    border-color: var(--flame);
+  }
+
+  .size-pill.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
   }
 
   .menu-card-bottom {
@@ -365,6 +471,35 @@
     margin-top: 6px;
   }
 
+  .cart-notes-box {
+    margin-top: 14px;
+  }
+
+  .cart-notes-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .cart-notes-input {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  .cart-notes-input:focus {
+    outline: none;
+    border-color: var(--flame);
+  }
+
   .checkout-btn {
     width: 100%;
     background: var(--ink);
@@ -397,6 +532,16 @@
     <p class="hero-sub">بيتزا طرية، برجر طازة، وبطاطس مقرمشة بتوصلك في نص ساعة.</p>
   </header>
 
+  <!-- ===== خانة رقم الطاولة ===== -->
+  <section class="table-box">
+    <label for="tableInput" class="table-label">رقم الطاولة</label>
+    <div class="table-row">
+      <input type="text" id="tableInput" class="table-input" placeholder="مثلاً: 5" inputmode="numeric">
+      <button id="tableConfirmBtn" class="table-confirm-btn">تأكيد</button>
+    </div>
+    <p class="table-msg" id="tableMsg"></p>
+  </section>
+
   <!-- ===== CATEGORY NAV ===== -->
   <nav class="cat-nav">
     <a href="#pizza" class="cat-btn">🍕 بيتزا</a>
@@ -411,52 +556,56 @@
     <h2 class="section-title" id="pizza">🍕 بيتزا</h2>
     <div class="menu-grid">
 
-      <div class="menu-card" data-name="بيتزا بيبروني" data-price="220">
+      <div class="menu-card" data-name="بيتزا بيبروني" data-sizes='{"S":130,"M":180,"L":230}'>
         <span class="menu-tag">الأكتر طلباً</span>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=400&h=300&fit=crop" alt="بيتزا بيبروني">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بيتزا بيبروني</h3>
           <p class="menu-card-desc">صوص طماطم مركز، جبنة موزاريلا، شرائح بيبروني حارة</p>
+          <div class="size-pills" data-labels='{"S":"صغير","M":"وسط","L":"كبير"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">220 ج.م</span>
+          <span class="menu-card-price">180 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="بيتزا خضار" data-price="190">
+      <div class="menu-card" data-name="بيتزا خضار" data-sizes='{"S":110,"M":150,"L":190}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1551978129-b73f45d132eb?w=400&h=300&fit=crop" alt="بيتزا خضار">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بيتزا خضار</h3>
           <p class="menu-card-desc">فلفل ألوان، فطر، زيتون، ذرة، جبنة موزاريلا</p>
+          <div class="size-pills" data-labels='{"S":"صغير","M":"وسط","L":"كبير"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">190 ج.م</span>
+          <span class="menu-card-price">150 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="بيتزا فور تشيز" data-price="240">
+      <div class="menu-card" data-name="بيتزا فور تشيز" data-sizes='{"S":145,"M":195,"L":245}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="بيتزا فور تشيز">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بيتزا فور تشيز</h3>
           <p class="menu-card-desc">موزاريلا، شيدر، بارميزان، جبنة زرقاء</p>
+          <div class="size-pills" data-labels='{"S":"صغير","M":"وسط","L":"كبير"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">240 ج.م</span>
+          <span class="menu-card-price">195 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="بيتزا سوبر سوبريم" data-price="260">
+      <div class="menu-card" data-name="بيتزا سوبر سوبريم" data-sizes='{"S":160,"M":210,"L":260}'>
         <span class="menu-tag">جديد</span>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1566843972142-a7fcb70de55a?w=400&h=300&fit=crop" alt="بيتزا سوبر سوبريم">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بيتزا سوبر سوبريم</h3>
           <p class="menu-card-desc">لحم مفروم، سجق، فلفل، بصل، زيتون، موزاريلا</p>
+          <div class="size-pills" data-labels='{"S":"صغير","M":"وسط","L":"كبير"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">260 ج.م</span>
+          <span class="menu-card-price">210 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
@@ -467,52 +616,56 @@
     <h2 class="section-title" id="burger">🍔 برجر</h2>
     <div class="menu-grid">
 
-      <div class="menu-card" data-name="كلاسيك تشيز برجر" data-price="145">
+      <div class="menu-card" data-name="كلاسيك تشيز برجر" data-sizes='{"Single":110,"Double":150,"Triple":190}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1564849012987-56a988d14596?w=400&h=300&fit=crop" alt="كلاسيك تشيز برجر">
         <div class="menu-card-body">
           <h3 class="menu-card-name">كلاسيك تشيز برجر</h3>
           <p class="menu-card-desc">قرص لحم 150ج، جبنة شيدر، خس، طماطم، صوص خاص</p>
+          <div class="size-pills" data-labels='{"Single":"سينجل","Double":"دبل","Triple":"تريبل"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">145 ج.م</span>
+          <span class="menu-card-price">110 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="سبايسي برجر" data-price="160">
+      <div class="menu-card" data-name="سبايسي برجر" data-sizes='{"Single":125,"Double":165,"Triple":205}'>
         <span class="menu-tag">حار 🔥</span>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1606131731446-5568d87113aa?w=400&h=300&fit=crop" alt="سبايسي برجر">
         <div class="menu-card-body">
           <h3 class="menu-card-name">سبايسي برجر</h3>
           <p class="menu-card-desc">قرص لحم متبل، جبنة بيبر جاك، صوص هاريسا حار</p>
+          <div class="size-pills" data-labels='{"Single":"سينجل","Double":"دبل","Triple":"تريبل"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">160 ج.م</span>
+          <span class="menu-card-price">125 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="دبل ستاك برجر" data-price="195">
+      <div class="menu-card" data-name="دبل ستاك برجر" data-sizes='{"Single":120,"Double":160,"Triple":200}'>
         <span class="menu-tag">الأكتر طلباً</span>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&h=300&fit=crop" alt="دبل ستاك برجر">
         <div class="menu-card-body">
           <h3 class="menu-card-name">دبل ستاك برجر</h3>
           <p class="menu-card-desc">قرصين لحم، دبل جبنة، بصل مكرمل، صوص باربيكيو</p>
+          <div class="size-pills" data-labels='{"Single":"سينجل","Double":"دبل","Triple":"تريبل"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">195 ج.م</span>
+          <span class="menu-card-price">120 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="تشيكن كرسبي برجر" data-price="150">
+      <div class="menu-card" data-name="تشيكن كرسبي برجر" data-sizes='{"Single":120,"Double":155,"Triple":190}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&h=300&fit=crop" alt="تشيكن كرسبي برجر">
         <div class="menu-card-body">
           <h3 class="menu-card-name">تشيكن كرسبي برجر</h3>
           <p class="menu-card-desc">فراخ مقرمشة، كول سلو، مايونيز ثوم</p>
+          <div class="size-pills" data-labels='{"Single":"سينجل","Double":"دبل","Triple":"تريبل"}'></div>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">150 ج.م</span>
+          <span class="menu-card-price">120 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
@@ -523,11 +676,12 @@
     <h2 class="section-title" id="sides">🍟 سايدز</h2>
     <div class="menu-grid">
 
-      <div class="menu-card" data-name="بطاطس كلاسيك" data-price="55">
+      <div class="menu-card" data-name="بطاطس كلاسيك" data-sizes='{"Basic":55,"Family":95}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop" alt="بطاطس كلاسيك">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بطاطس كلاسيك</h3>
           <p class="menu-card-desc">بطاطس مقرمشة مع رشة ملح وبهارات خاصة</p>
+          <div class="size-pills" data-labels='{"Basic":"عادي","Family":"فاميلي"}'></div>
         </div>
         <div class="menu-card-bottom">
           <span class="menu-card-price">55 ج.م</span>
@@ -535,11 +689,12 @@
         </div>
       </div>
 
-      <div class="menu-card" data-name="بطاطس بيري بيري" data-price="65">
+      <div class="menu-card" data-name="بطاطس بيري بيري" data-sizes='{"Basic":65,"Family":110}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1639024471283-03518883512d?w=400&h=300&fit=crop" alt="بطاطس بيري بيري">
         <div class="menu-card-body">
           <h3 class="menu-card-name">بطاطس بيري بيري</h3>
           <p class="menu-card-desc">بطاطس متبلة بصوص بيري بيري الحار</p>
+          <div class="size-pills" data-labels='{"Basic":"عادي","Family":"فاميلي"}'></div>
         </div>
         <div class="menu-card-bottom">
           <span class="menu-card-price">65 ج.م</span>
@@ -547,11 +702,12 @@
         </div>
       </div>
 
-      <div class="menu-card" data-name="أونيون رينجز" data-price="70">
+      <div class="menu-card" data-name="أونيون رينجز" data-sizes='{"Basic":70,"Family":115}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1630825533949-74f62f54553a?w=400&h=300&fit=crop" alt="أونيون رينجز">
         <div class="menu-card-body">
           <h3 class="menu-card-name">أونيون رينجز</h3>
           <p class="menu-card-desc">حلقات بصل مقرمشة مع صوص رانش</p>
+          <div class="size-pills" data-labels='{"Basic":"عادي","Family":"فاميلي"}'></div>
         </div>
         <div class="menu-card-bottom">
           <span class="menu-card-price">70 ج.م</span>
@@ -559,11 +715,12 @@
         </div>
       </div>
 
-      <div class="menu-card" data-name="ناجتس فراخ (6 قطع)" data-price="85">
+      <div class="menu-card" data-name="ناجتس فراخ" data-sizes='{"Basic":85,"Family":150}'>
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1751698106460-80ed4d165984?w=400&h=300&fit=crop" alt="ناجتس فراخ">
         <div class="menu-card-body">
-          <h3 class="menu-card-name">ناجتس فراخ (6 قطع)</h3>
-          <p class="menu-card-desc">ناجتس فراخ مقرمش مع صوص باربيكيو</p>
+          <h3 class="menu-card-name">ناجتس فراخ</h3>
+          <p class="menu-card-desc">ناجتس فراخ مقرمش مع صوص باربيكيو (عادي 6 قطع / فاميلي 12 قطعة)</p>
+          <div class="size-pills" data-labels='{"Basic":"عادي","Family":"فاميلي"}'></div>
         </div>
         <div class="menu-card-bottom">
           <span class="menu-card-price">85 ج.م</span>
@@ -577,38 +734,62 @@
     <h2 class="section-title" id="drinks">🥤 مشروبات</h2>
     <div class="menu-grid">
 
-      <div class="menu-card" data-name="بيبسي / سبرايت / فانتا" data-price="25">
-        <img class="menu-card-img" src="https://images.unsplash.com/photo-1567705323043-d0e489de300d?w=400&h=300&fit=crop" alt="بيبسي / سبرايت / فانتا">
+      <div class="menu-card" data-name="بيبسي" data-price="20">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop" alt="بيبسي">
         <div class="menu-card-body">
-          <h3 class="menu-card-name">بيبسي / سبرايت / فانتا</h3>
+          <h3 class="menu-card-name">بيبسي</h3>
           <p class="menu-card-desc">مشروب غازي 330 مل</p>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">25 ج.م</span>
+          <span class="menu-card-price">20 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="عصير فراولة طبيعي" data-price="45">
+      <div class="menu-card" data-name="سبرايت" data-price="20">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1554310636-9eef29dea2fa?w=400&h=300&fit=crop" alt="سبرايت">
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">سبرايت</h3>
+          <p class="menu-card-desc">مشروب غازي 330 مل</p>
+        </div>
+        <div class="menu-card-bottom">
+          <span class="menu-card-price">20 ج.م</span>
+          <button class="add-btn">إضافة</button>
+        </div>
+      </div>
+
+      <div class="menu-card" data-name="فانتا" data-price="20">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400&h=300&fit=crop" alt="فانتا">
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">فانتا</h3>
+          <p class="menu-card-desc">مشروب غازي 330 مل</p>
+        </div>
+        <div class="menu-card-bottom">
+          <span class="menu-card-price">20 ج.م</span>
+          <button class="add-btn">إضافة</button>
+        </div>
+      </div>
+
+      <div class="menu-card" data-name="عصير فراولة طبيعي" data-price="40">
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1614707585284-9cb9fc018387?w=400&h=300&fit=crop" alt="عصير فراولة طبيعي">
         <div class="menu-card-body">
           <h3 class="menu-card-name">عصير فراولة طبيعي</h3>
           <p class="menu-card-desc">فراولة طازة مع شوية نعناع</p>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">45 ج.م</span>
+          <span class="menu-card-price">40 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
 
-      <div class="menu-card" data-name="ميلك شيك شوكولاتة" data-price="60">
+      <div class="menu-card" data-name="ميلك شيك شوكولاتة" data-price="55">
         <img class="menu-card-img" src="https://images.unsplash.com/photo-1653085315536-1379bc836161?w=400&h=300&fit=crop" alt="ميلك شيك شوكولاتة">
         <div class="menu-card-body">
           <h3 class="menu-card-name">ميلك شيك شوكولاتة</h3>
           <p class="menu-card-desc">ميلك شيك كريمي بالشوكولاتة مع كريمة</p>
         </div>
         <div class="menu-card-bottom">
-          <span class="menu-card-price">60 ج.م</span>
+          <span class="menu-card-price">55 ج.م</span>
           <button class="add-btn">إضافة</button>
         </div>
       </div>
@@ -638,6 +819,10 @@
         <span>الإجمالي</span>
         <span id="cartModalTotal">0 ج.م</span>
       </div>
+      <div class="cart-notes-box" id="cartNotesBox" style="display:none;">
+        <label for="cartNotes" class="cart-notes-label">ملاحظات على الطلب (اختياري)</label>
+        <textarea id="cartNotes" class="cart-notes-input" placeholder="مثلاً: من غير بصل، حار زيادة، حد الأطباق منفصل..." rows="2"></textarea>
+      </div>
       <button class="checkout-btn" id="checkoutBtn" style="display:none;">تأكيد الطلب</button>
     </div>
   </div>
@@ -646,9 +831,9 @@
     Adam's Restaurant © 2026 — كل الحقوق محفوظة
   </footer>
   <script>
-    // الكارت بيتخزن هنا: object فيه اسم الصنف كـ key، وعدد القطع كـ value
+    // الكارت بيتخزن هنا: object فيه "اسم الصنف (السايز)" كـ key، وعدد القطع كـ value
     var cart = {};
-    // عشان نعرف سعر كل صنف برقمه، نعمل object تاني فيه الاسم والسعر
+    // عشان نعرف سعر كل صنف+سايز، نعمل object تاني فيه المفتاح والسعر
     var prices = {};
 
     // نجيب كل الكروت في الصفحة
@@ -656,20 +841,75 @@
 
     cards.forEach(function (card) {
       var name = card.getAttribute('data-name');
-      var price = parseInt(card.getAttribute('data-price'), 10);
-      prices[name] = price;
-
+      var sizesAttr = card.getAttribute('data-sizes');
+      var simplePrice = card.getAttribute('data-price');
+      var priceLabel = card.querySelector('.menu-card-price');
       var btn = card.querySelector('.add-btn');
-      btn.addEventListener('click', function () {
-        addToCart(name);
-        // تأثير بصري بسيط لما تدوس "إضافة"
-        btn.classList.add('added');
-        btn.textContent = 'تمت ✓';
-        setTimeout(function () {
-          btn.classList.remove('added');
-          btn.textContent = 'إضافة';
-        }, 700);
-      });
+
+      if (sizesAttr) {
+        // ---------- صنف بيه أحجام متعددة ----------
+        var sizes = JSON.parse(sizesAttr);
+        var labelsAttr = card.querySelector('.size-pills').getAttribute('data-labels');
+        var labels = labelsAttr ? JSON.parse(labelsAttr) : {};
+        var sizeKeys = Object.keys(sizes);
+        var selectedSize = sizeKeys[0]; // السايز الافتراضي هو أول واحد في القايمة
+
+        // نسجل سعر كل سايز في prices بمفتاح "اسم الصنف (اسم السايز)"
+        sizeKeys.forEach(function (key) {
+          var fullName = name + ' (' + (labels[key] || key) + ')';
+          prices[fullName] = sizes[key];
+        });
+
+        // نبني أزرار اختيار السايز (pills)
+        var pillsContainer = card.querySelector('.size-pills');
+        sizeKeys.forEach(function (key) {
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'size-pill' + (key === selectedSize ? ' active' : '');
+          pill.textContent = labels[key] || key;
+          pill.setAttribute('data-size-key', key);
+          pill.addEventListener('click', function () {
+            selectedSize = key;
+            // نحدث شكل الأزرار
+            pillsContainer.querySelectorAll('.size-pill').forEach(function (p) {
+              p.classList.remove('active');
+            });
+            pill.classList.add('active');
+            // نحدث السعر المعروض فورًا
+            priceLabel.textContent = sizes[selectedSize] + ' ج.م';
+          });
+          pillsContainer.appendChild(pill);
+        });
+
+        // السعر المعروض الافتراضي
+        priceLabel.textContent = sizes[selectedSize] + ' ج.م';
+
+        btn.addEventListener('click', function () {
+          var fullName = name + ' (' + (labels[selectedSize] || selectedSize) + ')';
+          addToCart(fullName);
+          btn.classList.add('added');
+          btn.textContent = 'تمت ✓';
+          setTimeout(function () {
+            btn.classList.remove('added');
+            btn.textContent = 'إضافة';
+          }, 700);
+        });
+
+      } else {
+        // ---------- صنف بسعر ثابت (زي المشروبات) ----------
+        var price = parseInt(simplePrice, 10);
+        prices[name] = price;
+
+        btn.addEventListener('click', function () {
+          addToCart(name);
+          btn.classList.add('added');
+          btn.textContent = 'تمت ✓';
+          setTimeout(function () {
+            btn.classList.remove('added');
+            btn.textContent = 'إضافة';
+          }, 700);
+        });
+      }
     });
 
     function addToCart(name) {
@@ -709,11 +949,13 @@
       // تحديث نافذة التفاصيل
       var linesContainer = document.getElementById('cartLines');
       var totalRow = document.getElementById('cartTotalRow');
+      var notesBox = document.getElementById('cartNotesBox');
       var checkoutBtn = document.getElementById('checkoutBtn');
 
       if (totalCount === 0) {
         linesContainer.innerHTML = '<p class="cart-empty-msg">الطلب لسه فاضي. ضيف حاجة من المنيو!</p>';
         totalRow.style.display = 'none';
+        notesBox.style.display = 'none';
         checkoutBtn.style.display = 'none';
         return;
       }
@@ -738,6 +980,7 @@
       linesContainer.innerHTML = html;
       totalRow.style.display = 'flex';
       document.getElementById('cartModalTotal').textContent = totalPrice + ' ج.م';
+      notesBox.style.display = 'block';
       checkoutBtn.style.display = 'block';
     }
 
@@ -754,13 +997,68 @@
 
     // تأكيد الطلب (تجريبي - تقدر تغيره بعدين لربطه بواتساب أو غيره)
     document.getElementById('checkoutBtn').addEventListener('click', function () {
-      alert('تم تأكيد طلبك! الإجمالي: ' + getTotalPrice() + ' ج.م. شكراً لطلبك من Adam\'s Restaurant 🎉');
-      cart = {};
-      renderCart();
-      document.getElementById('cartOverlay').classList.remove('visible');
+      if (!tableNumber) {
+        var msg = document.getElementById('tableMsg');
+        msg.style.color = '#ff4d12';
+        msg.textContent = 'سجّل رقم طاولتك الأول (من 1 لحد 20) قبل تأكيد الطلب';
+        document.getElementById('tableInput').focus();
+        return;
+      }
+      var notesInput = document.getElementById('cartNotes');
+      var notes = notesInput.value.trim();
+
+      // بناء رسالة الواتساب
+      var msg = '🧾 طلب جديد - طاولة رقم ' + tableNumber + '\n\n';
+      Object.keys(cart).forEach(function (name) {
+        var qty = cart[name];
+        var price = prices[name];
+        msg += '• ' + name + ' × ' + qty + ' - ' + (price * qty) + ' ج.م\n';
+      });
+      msg += '\n💰 الإجمالي: ' + getTotalPrice() + ' ج.م';
+      if (notes) {
+        msg += '\n📝 ملاحظات: ' + notes;
+      }
+
+      // فتح واتساب مع الرسالة الجاهزة
+      var waNumber = '201118751424';
+      var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+      window.open(waUrl, '_blank');
+
+      // ريسيت الصفحة بالكامل
+      setTimeout(function () {
+        window.location.reload();
+      }, 500);
     });
 
     renderCart();
+
+    /* ---------- رقم الطاولة ---------- */
+    var tableNumber = '';
+
+    document.getElementById('tableConfirmBtn').addEventListener('click', function () {
+      var input = document.getElementById('tableInput');
+      var msg = document.getElementById('tableMsg');
+      var btn = document.getElementById('tableConfirmBtn');
+      var value = input.value.trim();
+      var num = Number(value);
+
+      if (value === '' || !Number.isInteger(num) || num < 1 || num > 20) {
+        msg.style.color = '#ff4d12';
+        msg.textContent = 'من فضلك اكتب رقم طاولة صحيح من 1 لحد 20';
+        tableNumber = '';
+        return;
+      }
+
+      tableNumber = String(num);
+      msg.style.color = '#2e8b57';
+      msg.textContent = 'تم تسجيل طاولة رقم ' + tableNumber + ' ✓';
+      btn.classList.add('confirmed');
+      btn.textContent = 'تم ✓';
+      setTimeout(function () {
+        btn.classList.remove('confirmed');
+        btn.textContent = 'تأكيد';
+      }, 1200);
+    });
   </script>
 
 </body>
